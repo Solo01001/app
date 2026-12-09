@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Навчальна програма Xerox</title>
+<meta name="claude:search" content="Концепт навчальної програми для замовника про офісні процеси на багатофункціональних пристроях Xerox: база знань, мікровідео, інтерактивні демо, вебінари й QR на пристроях. Містить карту і фільтрований каталог 46 сценаріїв від базового копіювання і сканування до Workflow Central та IDP, а також конвеєр автоматичного запису відео зі сценарію через віддалену панель керування. Темно-синя сторінка з кольоровою матрицею сценаріїв, схожою на теплову карту.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a proposal for a client, decision first, then the catalogue and the plan
+   IDEA a weather map of the office: departments × maturity levels, each cell coloured by how much there is to teach
+   PICTURE the scenario matrix (8 departments × 4 levels), live, clicking a cell filters the catalogue; legend as a long bar
+   COLOUR navy #0b1433 ground in both themes; scale #3b4fd8 → #4fc1c6 → #f7e463 → #e8452c for the four levels
+   TYPE Onest 800 for headings + Onest for text (Cyrillic)
+   LAYOUT title + key figures across the top, matrix full width beneath; phone: title, figures, matrix with counts only */
+:root{color-scheme:dark;--bg:#0b1433;--p:#121d47;--p2:#18255a;--ink:#eef1ff;--mut:#aab4dc;--ln:#2a3a78;--b:#3b4fd8;--a:#4fc1c6;--w:#f7e463;--i:#e8452c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--a)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);text-wrap:balance;max-width:17em}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance;max-width:24em;margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{background:var(--bg);border-bottom:1px solid var(--ln)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--p)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}
+.lead{font-size:18px;color:var(--ink);max-width:62ch;margin-top:16px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.kf div{background:var(--p);padding:14px 16px}
+.kf b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kf span{font-size:14px;color:var(--mut)}
+.mx{display:grid;grid-template-columns:minmax(0,11em) repeat(4,minmax(0,1fr));gap:4px}
+.mx .h{font-size:14px;font-weight:700;padding:6px 8px 8px;display:flex;align-items:center;gap:8px}
+.mx .h i{width:12px;height:12px;border-radius:3px;flex:none}
+.mx .r{font-size:14px;color:var(--mut);display:flex;align-items:center;padding-right:8px}
+.cell{border:0;border-radius:8px;min-height:78px;padding:9px 11px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:transform .15s}
+.cell:hover{transform:translateY(-2px)}
+.cell:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cell b{font-size:26px;line-height:1;font-weight:800}
+.cell small{font-size:13px;line-height:1.3;opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mx .sn{display:none}
+.cell.z{background:var(--p);color:var(--mut);cursor:default}
+.cell.z:hover{transform:none}
+.leg{margin-top:18px;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px;align-items:center}
+.leg .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--b),var(--a) 36%,var(--w) 64%,var(--i))}
+.leg span{font-size:14px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.alt{background:var(--p)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--mut);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--ln)}
+td{padding:11px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+td em{font-style:normal;color:var(--mut);font-size:14px;display:block}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:26px;position:relative}
+.st{position:relative;padding-top:42px}
+.st::before{content:"";position:absolute;left:0;right:-14px;top:14px;height:6px;background:var(--ln)}
+.st:last-child::before{right:0}
+.st i{position:absolute;left:0;top:3px;width:28px;height:28px;border-radius:50%;border:4px solid var(--bg);background:var(--c)}
+.st h3{font-size:17px}
+.st p{font-size:15px;color:var(--mut);margin:0 0 6px}
+.who{font-size:13px;font-weight:700;color:var(--c)}
+.keys{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:14px;color:var(--mut)}
+.keys span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.box{border:1px solid var(--ln);border-radius:12px;padding:18px 20px;background:var(--bg)}
+.box ul,.plain{margin:0;padding-left:20px}
+.box li,.plain li{margin-bottom:6px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+input,select,button.f{font:inherit;font-size:16px;color:var(--ink);background:var(--p);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:8px 12px}
+input{flex:1 1 220px}
+select{flex:0 1 230px}
+button.f{cursor:pointer}
+button.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.cnt{font-size:14px;color:var(--mut);margin-bottom:6px}
+.empty{padding:20px 10px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.ph{border-top:6px solid var(--c);padding-top:14px}
+.ph b{font-size:14px;color:var(--c)}
+.cb{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--mut)}
+.cb button{font:inherit;font-size:14px;color:var(--ink);background:var(--p2);border:1px solid var(--ln);border-radius:8px;min-height:40px;padding:6px 14px;cursor:pointer}
+pre{background:#070d24;border:1px solid var(--ln);border-radius:10px;padding:16px;font-size:14px;line-height:1.5;margin:8px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--ln)}
+@media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:0}.st{padding:0 0 18px 44px}.st::before{left:11px;right:auto;top:4px;bottom:0;width:6px;height:auto}.st i{top:0}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mx{grid-template-columns:minmax(0,6.5em) repeat(4,minmax(0,1fr));gap:3px}.mx .h{font-size:13px;padding:4px 2px;flex-direction:column;align-items:flex-start;gap:4px}.mx .r{font-size:13px;line-height:1.25}.cell{min-height:52px;padding:8px}.cell small{display:none}.mx .ln{display:none}.mx .sn{display:inline}.cell b{font-size:22px}.leg{grid-template-columns:minmax(0,1fr)}.kf b{font-size:28px}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;flex:none}.stack td:first-child{display:block}.stack td:first-child::before{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cell{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="scroll">
+<a href="#map">Карта</a><a href="#method">Як записуємо</a><a href="#formats">Формати</a><a href="#catalog">Каталог сценаріїв</a><a href="#kb">База знань</a><a href="#plan">Етапи</a><a href="#risks">Умови і ризики</a>
+</div></nav>
+
+<header class="band" id="map"><div class="in">
+<div class="top">
+<div>
+<h1>Офісні процеси на Xerox: база знань, яку записує Claude</h1>
+<p class="lead">Пропоную зберегти вашу ідею: Claude сам працює з панеллю БФП. Але записувати не «наживо», а зі сценарію. Claude пише сценарій, автомат відтворює його на віддаленій панелі й записує, а підсвічування, підказки, озвучка і субтитри додаються під час монтажу, теж автоматично. Один прогін дає відео, інтерактивне демо і сторінку бази знань. Після оновлення прошивки все перезаписується однією командою.</p>
+</div>
+<div class="kf" id="kf"></div>
+</div>
+<div class="mx" id="mx" role="grid" aria-label="Карта сценаріїв: відділи і рівні"></div>
+<div class="leg"><span>Рівень</span><div><div class="bar"></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:6px"><span>Те, що вже є в кожному БФП</span><span>Автоматизація процесів</span></div></div></div>
+<p class="note" style="margin-top:14px">WFC означає Xerox Workflow Central, IDP — інтелектуальну обробку документів. Число в клітинці означає кількість сценаріїв. Натисніть клітинку, щоб відкрити ці сценарії в каталозі.</p>
+</div></header>
+
+<section class="band alt" id="method"><div class="in">
+<h2>Сценарій як код замість живого запису: стабільно, багатомовно, оновлюється за годину</h2>
+<div class="two">
+<div>
+<p>Remote Control Panel у вбудованому веб-сервері пристрою дає повну картинку панелі в браузері, тож Claude справді може нею керувати (через Playwright або computer use). Але живий прохід агента непередбачуваний: затримки, спливаючі вікна, зайві кліки потрапляють у ролик. А ще панель не показує фізичних дій: оригінал в автоподавачі, піднесену картку, аркуш у лотку.</p>
+<p>Тому Claude у цій схемі працює як автор і режисер, а не як оператор у кадрі. Він пише сценарій, проганяє його, перевіряє кожен крок за скріншотом і перезнімає невдалий дубль. Людина-методист затверджує текст до публікації.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Живий запис агентом</th><th>Сценарій як код</th></tr></thead>
+<tbody>
+<tr><td>Збої</td><td>Потрапляють у ролик</td><td>Крок повторюється, у ролик іде чистий дубль</td></tr>
+<tr><td>Нова прошивка</td><td>Перезапис вручну</td><td>Перезапуск і порівняння скріншотів, змінені кроки підсвічено</td></tr>
+<tr><td>Фізичні дії</td><td>Не видно</td><td>Вставки з камери за міткою в сценарії</td></tr>
+<tr><td>Мови</td><td>Одна</td><td>Українська, англійська та інші з одного тексту</td></tr>
+<tr><td>Результат</td><td>Тільки відео</td><td>Відео, демо, стаття і скріншоти з одного прогону</td></tr>
+<tr><td>Моделі</td><td>Окремий запис на кожну</td><td>Один сценарій з параметрами для AltaLink і VersaLink</td></tr>
+</tbody></table></div>
+</div>
+<div class="route" id="route"></div>
+<div class="keys"><span style="--c:var(--a)">Claude</span><span style="--c:var(--b)">Автомат</span><span style="--c:var(--w)">Людина</span></div>
+</div></section>
+
+<section class="band" id="formats"><div class="in">
+<h2>Шість форматів навколо однієї бази знань</h2>
+<p>Ядро програми становить база знань: кожен сценарій має свою сторінку. Решта форматів веде на неї або живиться з неї.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Формат</th><th>Навіщо</th><th>Обсяг</th><th>Як часто</th></tr></thead>
+<tbody>
+<tr><td><b>База знань (HTML-портал)</b></td><td>Сторінка на сценарій: мета, умови, кроки зі скріншотами, відео, демо, типові помилки, що далі. Пошук і навігація за роллю, відділом, моделлю, рівнем</td><td>46 сценаріїв на старті</td><td>Постійно</td></tr>
+<tr><td><b>Мікровідео</b></td><td>Подивитися з телефона просто біля пристрою, з субтитрами без звуку</td><td>60–120 с</td><td>Одне на сценарій</td></tr>
+<tr><td><b>Інтерактивне демо</b></td><td>Пройти кроки самому без пристрою: клік по підсвіченій кнопці відкриває наступний екран. Для онбордингу і перевірки знань</td><td>5–12 кроків</td><td>Одне на сценарій</td></tr>
+<tr><td><b>Вебінари наживо</b></td><td>Тема-процес, наприклад «Бухгалтерія без паперу», з питаннями. Запис нарізається на розділи бази знань</td><td>45 хв</td><td>Раз на місяць</td></tr>
+<tr><td><b>QR на пристрої</b></td><td>Наклейка на кожному БФП веде на добірку саме для цієї моделі. Варіант: веб-застосунок «Довідка» на головному екрані панелі</td><td>1 наклейка</td><td>Один раз</td></tr>
+<tr><td><b>AI-помічник</b></td><td>Питання природною мовою, відповідь з посиланням на потрібний крок у відео. Якщо сценарію ще немає, створюється заявка на запис</td><td>Чат на порталі</td><td>Постійно</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="catalog"><div class="in">
+<h2>Каталог сценаріїв: від копії посвідчення до рахунків, що самі потрапляють в облік</h2>
+<p>Колонка «Запис» показує, як знімається сценарій. «Повністю автоматично» означає, що все відбувається на панелі або у веб-інтерфейсі, і Claude записує це без людини.</p>
+<div class="flt">
+<input id="q" type="search" placeholder="Пошук: сканування, переклад, рахунки…" aria-label="Пошук сценаріїв">
+<select id="dept" aria-label="Відділ"></select>
+<select id="rec" aria-label="Спосіб запису"></select>
+</div>
+<div class="flt" id="lv" role="group" aria-label="Рівень"></div>
+<div class="cnt" id="cnt" aria-live="polite"></div>
+<div class="scroll"><table class="stack" id="tb">
+<thead><tr><th>Сценарій</th><th>Відділ</th><th>Рівень</th><th>Запис</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="note" style="margin-top:12px">Набір функцій залежить від моделі, прошивки, ліцензій і регіону. Остаточний перелік перевіряємо на демо-пристроях на першому етапі.</p>
+</div></section>
+
+<section class="band" id="kb"><div class="in">
+<h2>Кожна сторінка бази знань будується з того самого сценарію</h2>
+<div class="two">
+<div>
+<h3>Чотири входи в базу</h3>
+<ul class="plain">
+<li><b>За роллю:</b> співробітник, офіс-менеджер, ІТ-адміністратор, керівник.</li>
+<li><b>За процесом:</b> фінанси, HR, юристи, продажі, канцелярія.</li>
+<li><b>За моделлю:</b> AltaLink, VersaLink, PrimeLink. Сюди ж веде QR з пристрою.</li>
+<li><b>За рівнем:</b> від базових функцій до Workflow Central та IDP. Кожна сторінка закінчується блоком «Що далі» з наступним рівнем.</li>
+</ul>
+<h3 style="margin-top:18px">Шаблон сторінки сценарію</h3>
+<ol class="plain">
+<li>Результат в одному реченні: що людина отримає.</li>
+<li>Для кого і скільки часу займає.</li>
+<li>Що потрібно: модель, застосунок, ліцензія, налаштування адміністратора.</li>
+<li>Мікровідео та інтерактивне демо.</li>
+<li>Кроки зі скріншотами.</li>
+<li>Типові помилки та їх вирішення.</li>
+<li>Що далі: як автоматизувати цей процес.</li>
+</ol>
+</div>
+<div>
+<h3>Як виглядає сценарій</h3>
+<p class="note">Claude пише його за коротким описом процесу. Звідси беруться дії, текст підказок, озвучка й перевірки.</p>
+<div class="cb"><span>scan-to-email-ocr.yaml</span><button id="cp" type="button">Копіювати</button></div>
+<pre><code id="yaml">id: scan-to-email-ocr
+title: Сканування в email з розпізнаванням тексту
+models: [AltaLink C81xx, VersaLink C7xxx]
+level: base
+roles: [усі співробітники]
+before:
+  - SMTP налаштовано у вбудованому веб-сервері
+  - демо-документ lab/invoice-demo.pdf
+steps:
+  - do: tap "Email"
+    highlight: app:Email
+    say: На головному екрані відкриваємо «Email».
+  - do: pick contact "Бухгалтерія"
+    say: Обираємо отримувача з адресної книги.
+  - do: set "Формат файлу" = "PDF, з пошуком"
+    highlight: setting:FileFormat
+    callout: Текст у PDF можна буде шукати й копіювати
+  - insert: camera/adf-load.mp4
+    say: Кладемо оригінали в автоподавач.
+  - do: tap "Сканувати"
+    expect: screen contains "Надіслано"
+outputs: [video, demo, article]
+languages: [uk, en]</code></pre>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="plan"><div class="in">
+<h2>Запуск у три етапи: пілот на 10 сценаріях за місяць</h2>
+<div class="steps">
+<div class="ph" style="--c:var(--b)"><b>Етап 0 · 3–4 тижні</b><h3>Лабораторія і пілот</h3><p>Два демо-пристрої (AltaLink і VersaLink) в окремій мережі, тестовий тенант Microsoft 365, знеособлені документи. Налаштований конвеєр, 10 базових сценаріїв, шаблон сторінки, оцінка разом із замовником.</p></div>
+<div class="ph" style="--c:var(--a)"><b>Етап 1 · 2 місяці</b><h3>Запуск програми</h3><p>Повний каталог, українська та англійська, QR-наклейки, перший вебінар, AI-помічник на порталі. Щомісячний звіт: перегляди, найпопулярніші сценарії, звернення.</p></div>
+<div class="ph" style="--c:var(--i)"><b>Етап 2 · далі</b><h3>Глибина і процеси замовника</h3><p>Workflow Central та IDP на документах, схожих на документи замовника. Запис на запит («покажи мені») і автоматичне оновлення після прошивок.</p></div>
+</div>
+<p class="note" style="margin-top:16px">Строки орієнтовні й уточнюються після переліку моделей і доступів.</p>
+<h3 style="margin-top:22px">Як вимірюємо ефект</h3>
+<ul class="plain">
+<li>Перегляди, досмотрювання відео до кінця, переходи за QR.</li>
+<li>Кількість звернень до служби підтримки з питаннями «як зробити» до запуску і після.</li>
+<li>Використання функцій за лічильниками пристроїв: частка сканування порівняно з копіюванням, кількість завдань Workflow Central, кнопки 1-Touch.</li>
+</ul>
+</div></section>
+
+<section class="band" id="risks"><div class="in">
+<h2>Що потрібно від замовника і де можливі обмеження</h2>
+<div class="two">
+<div class="box"><h3>Потрібно від замовника</h3><ul>
+<li>Перелік моделей і версій прошивки в парку.</li>
+<li>Демо-пристрій для лабораторії або віддалений доступ до нього.</li>
+<li>Ліцензії або кредити Workflow Central для запису.</li>
+<li>Знеособлені приклади документів: рахунки, договори, анкети.</li>
+<li>Платформа для розміщення: портал, SharePoint, відеохостинг.</li>
+<li>Погодження використання бренду Xerox у партнерських матеріалах.</li>
+</ul></div>
+<div class="box"><h3>Обмеження й рішення</h3><ul>
+<li>Remote Control Panel потребує HTTPS і ввімкнення адміністратором. Одночасно можлива лише одна сесія, а користувач біля пристрою має її підтвердити. Тому записуємо тільки на виділених демо-пристроях, а не на робочих.</li>
+<li>Роздільність трансляції панелі невисока: під час монтажу використовуємо масштабування і наближення на активний елемент.</li>
+<li>EveryDoc IDP App від Xerox зараз доступний у Північній Америці англійською та французькою. Доступність для України треба підтвердити; альтернатива — IDP через Xerox Capture and Content Services або партнерську інтеграцію.</li>
+<li>Тільки синтетичні дані в кадрі. Паролі адміністратора зберігаються в сховищі секретів, не в сценаріях.</li>
+<li>Озвучка синтезується голосом з природною українською, текст вичитує людина.</li>
+</ul></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="in note">
+<p>Джерела для перевірки: <a href="https://office.xerox.com/en-us/software-solutions/workflow-central">Xerox Workflow Central</a> · <a href="https://www.xerox.ca/en-ca/services/software/everydoc-idp-app">EveryDoc IDP App</a> · <a href="https://www.xerox.com/en-np/services/data-capture-solutions/intelligent-document-processing">Xerox Intelligent Document Processing</a> · <a href="https://support.xerox.com/en-us/article/KB0031462">Remote Control Panel, підтримка Xerox</a></p>
+<p>Концепт підготовлено як пропозицію. Xerox, AltaLink, VersaLink, PrimeLink і ConnectKey є товарними знаками Xerox Corporation.</p>
+</div></footer>
+
+<script>
+{
+const L={b:{n:'Базові функції',s:'Базові',c:'#3b4fd8',dk:0},a:{n:'Застосунки і хмара',s:'Хмара',c:'#4fc1c6',dk:1},w:{n:'Workflow Central',s:'WFC',c:'#f7e463',dk:1},i:{n:'IDP',s:'IDP',c:'#e8452c',dk:0}};
+const D={all:'Усі співробітники',office:'Офіс-менеджер',fin:'Фінанси',hr:'HR',legal:'Юристи',sales:'Продажі і маркетинг',log:'Канцелярія і логістика',it:'ІТ-адміністратор'};
+const R={auto:'Повністю автоматично',phys:'Автоматично + камера',pc:'Екран ПК або телефона',cam:'Тільки камера'};
+const S=[
+['Двостороннє копіювання, 2 сторінки на аркуш','all','b','phys','Режим 1→2, N-up, попередній перегляд'],
+['Копія посвідчення з двох боків на одному аркуші','hr','b','phys','Застосунок копіювання посвідчень, перевертання оригіналу'],
+['Брошура з друку і копіювання','sales','b','pc','Драйвер: макет «Брошура», зшивання, порядок сторінок'],
+['Сканування в email з розпізнаванням тексту','all','b','auto','PDF з пошуком, мова розпізнавання, адресна книга'],
+['Сканування в мережеву папку бухгалтерії','fin','b','auto','Шаблон сканування, назва файлу з датою'],
+['Сканування у свою папку після входу','all','b','auto','Вхід карткою або PIN, особиста папка'],
+['Збирання одного файлу з кількох пачок оригіналів','office','b','phys','Функція збирання завдання, додавання частин'],
+['Друк і сканування з USB','all','b','phys','Порт USB, вибір файлу, формат'],
+['Захищений друк з PIN','all','b','pc','Тип завдання у драйвері, введення PIN на пристрої'],
+['Друк з телефона через AirPrint і Mopria','all','b','pc','Пошук принтера, параметри, черга'],
+['Власна кнопка 1-Touch для повторюваного завдання','office','b','auto','Збереження налаштувань як застосунку на головному екрані'],
+['Персоналізація головного екрана','office','b','auto','Порядок застосунків, приховування, значення за замовчуванням'],
+['Факс з панелі і з ПК','office','b','pc','Адресна книга факсу, відправка з драйвера'],
+['Адресна книга і групи розсилки','office','b','auto','Вбудований веб-сервер: контакти, групи, імпорт CSV'],
+['Усунення зминання і заміна тонера','all','b','cam','Анімація на панелі плюс реальні дверцята пристрою'],
+['Квоти й ліміти кольорового друку','it','b','auto','Облік Xerox Standard Accounting, ліміти на користувача'],
+['Вхід за карткою або PIN','it','b','auto','Методи автентифікації, права на застосунки'],
+['Віддалена допомога через Remote Control Panel','it','b','auto','Увімкнення, підтвердження сесії користувачем'],
+['Безпека: HTTPS, перезапис диска, журнал аудиту','it','b','auto','Профіль безпеки, перевірка параметрів'],
+['Клонування налаштувань на весь парк','it','b','auto','Файл клонування, вибір груп параметрів'],
+['Лічильники і звіт використання','it','b','auto','Лічильники, експорт звіту, порівняння за місяць'],
+['Встановлення застосунку з Xerox App Gallery','it','a','auto','Обліковий запис App Gallery, встановлення на пристрій'],
+['Сканування в SharePoint і OneDrive','all','a','auto','Застосунок Connect для Microsoft 365, вибір папки'],
+['Друк з Google Drive, Dropbox, Box','all','a','auto','Вхід у хмару з панелі, вибір файлу'],
+['Друк «за мною» з будь-якого пристрою','all','a','phys','Xerox Workplace Cloud: черга, вивільнення карткою'],
+['Друк з телефона через Xerox Workplace App','all','a','pc','Додавання пристрою за QR або NFC, черга'],
+['Сканування в email без налаштування сервера пошти','sales','a','auto','Хмарний застосунок надсилання сканів'],
+['Керування парком у Xerox Workplace Cloud','it','a','auto','Стан пристроїв, витратні матеріали, звіти'],
+['Скан, переклад і друк або email','sales','w','auto','Вибір мови, формат результату'],
+['Рукописні нотатки в редагований текст','office','w','auto','Скан записів наради або фліпчарта у Word'],
+['Документ в аудіофайл','hr','w','auto','Озвучені інструкції, доступність для всіх'],
+['Приховування персональних даних','legal','w','auto','Пошук ПІБ і номерів, ручне доповнення'],
+['AI-підсумок довгого документа','legal','w','auto','Короткий зміст договору чи звіту'],
+['Скан у Word, Excel, PowerPoint','fin','w','auto','Паперові таблиці стають таблицями Excel'],
+['Об\'єднання кількох файлів в один PDF','office','w','auto','Через портал Workflow Central з ПК'],
+['Захист PDF паролем','legal','w','auto','Пароль на файл і надсилання'],
+['Автоматична обробка нових файлів у хмарній папці','it','w','auto','OneDrive або SharePoint: обробка без участі людини'],
+['Workflow Central з ПК і телефона, без пристрою','all','w','pc','Ті самі інструменти для цифрових файлів'],
+['Вхідні рахунки в облікову систему','fin','i','phys','Скан, витяг реквізитів, перевірка, експорт у BAS, SAP тощо'],
+['Договори: сторони, суми, строки в реєстр','legal','i','auto','Витяг полів, нагадування про продовження'],
+['Кадрові документи по особових справах','hr','i','phys','Класифікація змішаної пачки документів'],
+['Анкети і заявки з рукописом у CRM','sales','i','phys','Розпізнавання рукопису, поля CRM'],
+['Сортування вхідної кореспонденції','log','i','phys','Класифікація і маршрутизація за відділами'],
+['Перевірка людиною при низькій впевненості','fin','i','auto','Поріг впевненості, черга перевірки'],
+['Накладні з підписами в архів і реєстр','log','i','phys','Перевірка підпису, номер документа, архів'],
+['Новий IDP-процес за допомогою промпту','it','i','auto','Шаблон процесу, опис полів звичайною мовою']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip=k=>`<span class="chip" style="background:${L[k].c};color:${L[k].dk?'#0b1433':'#fff'}">${L[k].n}</span>`;
+const st={q:'',dept:'',rec:'',lv:''};
+const auto=S.filter(s=>s[3]==='auto').length,phys=S.filter(s=>s[3]==='phys').length;
+document.getElementById('kf').innerHTML=[[S.length,'сценаріїв у каталозі'],[auto,'Claude записує повністю сам'],[phys,'потребують кадрів з камери'],[Object.keys(D).length,'ролей і відділів']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const cnt={};
+S.forEach(s=>{const k=s[1]+s[2];(cnt[k]=cnt[k]||[]).push(s[0])});
+let h='<div></div>'+Object.keys(L).map(k=>`<div class="h"><i style="background:${L[k].c}"></i><span class="ln">${L[k].n}</span><span class="sn">${L[k].s}</span></div>`).join('');
+for(const d in D){h+=`<div class="r">${D[d]}</div>`;for(const l in L){const a=cnt[d+l]||[];if(!a.length){h+='<div class="cell z" aria-hidden="true"></div>';continue}h+=`<button class="cell" data-d="${d}" data-l="${l}" style="background:${L[l].c};color:${L[l].dk?'#0b1433':'#fff'}" aria-label="${D[d]}, ${L[l].n}: ${a.length}"><b>${a.length}</b><small>${esc(a.slice(0,2).join(' · '))}</small></button>`}}
+const m=document.getElementById('mx');m.innerHTML=h;
+const route=[['Сценарій','Claude описує процес: кроки, текст підказок, перевірки, мітки для кадрів з камери.','Claude','--a'],['Прогін','Playwright відкриває вбудований веб-сервер і Remote Control Panel та виконує кроки.','Автомат','--b'],['Перевірка','Claude звіряє кожен скріншот з очікуваним екраном, невдалий крок перезнімає.','Claude','--a'],['Монтаж','Наближення, підсвічування, підказки, озвучка, субтитри; вставки з камери.','Автомат','--b'],['Затвердження','Методист перевіряє точність і мову, обирає обкладинку.','Людина','--w'],['Публікація','Відео, демо, стаття, QR. Після нової прошивки цикл запускається знову.','Автомат','--b']];
+document.getElementById('route').innerHTML=route.map(r=>`<div class="st" style="--c:var(${r[3]})"><i></i><h3>${r[0]}</h3><p>${r[1]}</p><span class="who">${r[2]}</span></div>`).join('');
+const dS=document.getElementById('dept'),rS=document.getElementById('rec'),lv=document.getElementById('lv'),q=document.getElementById('q');
+dS.innerHTML='<option value="">Усі відділи</option>'+Object.keys(D).map(k=>`<option value="${k}">${D[k]}</option>`).join('');
+rS.innerHTML='<option value="">Будь-який спосіб запису</option>'+Object.keys(R).map(k=>`<option value="${k}">${R[k]}</option>`).join('');
+lv.innerHTML=`<button class="f" type="button" data-v="" aria-pressed="true">Усі рівні</button>`+Object.keys(L).map(k=>`<button class="f" type="button" data-v="${k}" aria-pressed="false">${L[k].n}</button>`).join('')+'<button class="f" type="button" id="rst">Скинути</button>';
+const tb=document.querySelector('#tb tbody'),cn=document.getElementById('cnt');
+const draw=()=>{const t=st.q.toLowerCase();const r=S.filter(s=>(!st.dept||s[1]===st.dept)&&(!st.lv||s[2]===st.lv)&&(!st.rec||s[3]===st.rec)&&(!t||(s[0]+' '+s[4]+' '+D[s[1]]+' '+L[s[2]].n).toLowerCase().includes(t)));
+cn.textContent=`Показано ${r.length} з ${S.length}`;
+tb.innerHTML=r.length?r.map(s=>`<tr><td><b>${esc(s[0])}</b><em>${esc(s[4])}</em></td><td data-l="Відділ">${D[s[1]]}</td><td data-l="Рівень">${chip(s[2])}</td><td data-l="Запис">${R[s[3]]}</td></tr>`).join(''):'<tr><td class="empty" colspan="4">Нічого не знайдено. Змініть пошук або скиньте фільтри.</td></tr>';
+lv.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.lv)));dS.value=st.dept;rS.value=st.rec;q.value=st.q};
+q.addEventListener('input',()=>{st.q=q.value;draw()});
+dS.addEventListener('change',()=>{st.dept=dS.value;draw()});
+rS.addEventListener('change',()=>{st.rec=rS.value;draw()});
+lv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='rst'){st.q='';st.dept='';st.rec='';st.lv=''}else st.lv=b.dataset.v;draw()});
+m.addEventListener('click',e=>{const b=e.target.closest('button.cell');if(!b)return;st.dept=b.dataset.d;st.lv=b.dataset.l;st.q='';st.rec='';draw();document.getElementById('catalog').scrollIntoView()});
+draw();
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('yaml').textContent);cp.textContent='Скопійовано'}catch(e){cp.textContent='Не вдалося скопіювати'}setTimeout(()=>{cp.textContent='Копіювати'},1800)});
+}
+</script>
+</body>
+</html>

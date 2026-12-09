@@ -1,0 +1,4 @@
+piper-tts
+ukrainian-word-stress
+faster-whisper
+numpy

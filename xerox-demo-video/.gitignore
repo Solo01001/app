@@ -1,0 +1,9 @@
+node_modules/
+voices/
+out/
+*/audio_*/
+*/rcp/
+*/plan.json
+*/still_*.jpg
+*.mp4
+log_*.txt

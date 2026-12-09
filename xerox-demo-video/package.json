@@ -1,0 +1,11 @@
+{
+  "name": "xerox-demo-video",
+  "private": true,
+  "description": "Demo videos of office scenarios on Xerox devices: animated scenes + voiceover + Remote Control Panel recording",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
