@@ -54,6 +54,7 @@ const mfp=w=>`<svg width="${w}" height="${w*1.05}" viewBox="0 0 400 420"><defs><
 <rect x="56" y="78" width="288" height="44" rx="12" fill="#c3cbe3"/><path d="M80 78 L120 40 L300 40 L300 78 Z" fill="#aab4d4"/><rect x="128" y="46" width="160" height="6" rx="3" fill="#fff" opacity=".9"/>
 <g transform="rotate(-8 300 150)"><rect x="252" y="128" width="104" height="62" rx="8" fill="#1d2440"/><rect x="259" y="135" width="90" height="48" rx="4" fill="${AC}" opacity=".85"/></g></svg>`;
 const fileIc=(w,label,c=RED)=>`<svg width="${w}" height="${w*1.25}" viewBox="0 0 160 200"><path d="M10 10 H110 L150 50 V190 H10 Z" fill="#fff" stroke="#c9d1ea" stroke-width="4" stroke-linejoin="round"/><path d="M110 10 V50 H150" fill="#dfe4f2"/><rect x="10" y="120" width="${label.length>4?140:104}" height="44" rx="6" fill="${c}"/><text x="${label.length>4?80:62}" y="152" text-anchor="middle" font-family="Onest" font-weight="800" font-size="${label.length>4?24:28}" fill="#fff">${label}</text><rect x="30" y="64" width="80" height="8" rx="4" fill="#c3cbe3"/><rect x="30" y="84" width="100" height="8" rx="4" fill="#c3cbe3"/></svg>`;
+const BOOK=w=>`<div style="position:relative;width:${w+16}px;height:${w*1.3+16}px"><div style="position:absolute;left:16px;top:16px">${page(w,w*1.3,'f')}</div><div style="position:absolute;left:8px;top:8px">${page(w,w*1.3,'f')}</div><div style="position:absolute;left:0;top:0">${page(w,w*1.3,'f')}</div><div style="position:absolute;left:${w*.08}px;top:${w*.1}px;width:${w*.2}px;height:${Math.max(5,w*.04)}px;background:#6b7390;border-radius:3px;transform:rotate(-35deg)"></div></div>`;
 const check=(w,c=GRN)=>`<svg width="${w}" height="${w}" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="${c}"/><path d="M17 31 L26 40 L44 21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const cross=w=>`<svg width="${w}" height="${w}" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="${RED}"/><path d="M20 20 L40 40 M40 20 L20 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>`;
 function head(sc,kind,text){const m={p:['Проблема',RED,'#fff'],s:['Рішення',AC,'#0b1433'],r:['Результат',GRN,'#0b1433'],t:['Порада',YEL,'#0b1433'],d:['На пристрої',AC,'#0b1433']}[kind];
@@ -76,17 +77,24 @@ SC.outro=(sc)=>{const band=mk(sc,'',`left:0;top:0;width:1920px;height:1080px;bac
 SC.device=(sc,span)=>{const h=head(sc,'d','Покажемо на панелі керування');
  const m=mk(sc,mfp(520),'left:300px;top:300px');
  const sheets=[0,1,2,3,4].map(i=>mk(sc,'',`left:372px;top:330px;width:200px;height:14px;background:#fff;border-radius:3px;box-shadow:0 2px 0 #b9c3e2`));
+ const lid=mk(sc,'','left:373px;top:372px;width:374px;height:30px;background:#aab4d4;border-radius:8px;transform-origin:100% 50%');
+ const bk=mk(sc,BOOK(150),'left:470px;top:215px');
+ const lite=mk(sc,'','left:380px;top:395px;width:14px;height:12px;background:#9ff3ff;border-radius:4px;box-shadow:0 0 24px 8px #6fe8ff');
  const bz=mk(sc,'<div class="scr"><div class="ph" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#46506e;font-size:34px;font-weight:600;line-height:1.35"></div><img class="ri" style="position:absolute;inset:0;width:100%;height:100%;display:none"></div>','left:120px;top:262px;width:1100px;height:676px');bz.classList.add('bez');
  const ph=bz.querySelector('.ph'),ri=bz.querySelector('.ri');
  const rip=mk(bz,'');rip.className='rip a';
  const dsegs=span.segs;
  const steps=mk(sc,dsegs.map((s,i)=>`<div class="step"><b>${i+1}</b><span>${s.step}</span></div>`).join(''),'left:1290px;top:262px;width:560px;display:grid;gap:8px');
+ if(dsegs.length>5)[...steps.children].forEach(r=>{r.style.fontSize='24px';r.style.padding='8px 18px';r.firstChild.style.width=r.firstChild.style.height='44px';r.firstChild.style.fontSize='24px'});
  const rows=[...steps.children];
  return (lt,t)=>{h(lt);let k=dsegs.findIndex(s=>t>=s.start&&t<s.start+s.dur);if(k<0)k=t<dsegs[0].start?0:dsegs.length-1;const s=dsegs[k],sl=t-s.start;
   rows.forEach((r,i)=>{const on=i===k,done=i<k;r.style.background=on?'rgba(255,255,255,.1)':'transparent';r.style.color=on?'#fff':done?'#eef1ff':'#6f7aa8';const b=r.firstChild;b.style.background=done?GRN:on?AC:'transparent';b.style.borderColor=done?GRN:on?AC:'#3a4a8a';b.style.color=on&&AC!==RED&&AC!=='#3b4fd8'?'#0b1433':'#fff';b.textContent=done?'✓':i+1;T(r,{x:on?lerp(20,0,eo(rp(sl,0,.4))):0,o:1})});
-  const phys=s.id==='d1';const z=eio(rp(t,dsegs[1]?.start-.5??1e9,dsegs[1]?.start+.3??1e9));
+  const PH=dsegs.some(q=>q.phys)?(q=>q.phys||null):(q=>q.id==='d1'?'adf':null);const tg=q=>PH(q)?0:1;
+  let z=tg(dsegs[0]);for(let j=1;j<dsegs.length;j++)z=lerp(z,tg(dsegs[j]),eio(rp(t,dsegs[j].start-.5,dsegs[j].start+.3)));const phys=PH(s);
   T(m,{s:lerp(1,2.4,z),x:lerp(0,300,z),y:lerp(0,200,z),o:1-z});
-  sheets.forEach((e,i)=>{const a=eio(rp(sl,.4+i*.35,1.1+i*.35));T(e,{x:lerp(-420,0,a),y:lerp(-60,i*-6,a)+0,r:lerp(-6,0,a),o:phys?rp(sl,.4+i*.35,.6+i*.35)*(1-z):0})});
+  sheets.forEach((e,i)=>{const a=eio(rp(sl,.4+i*.35,1.1+i*.35));T(e,{x:lerp(-420,0,a),y:lerp(-60,i*-6,a)+0,r:lerp(-6,0,a),o:phys==='adf'?rp(sl,.4+i*.35,.6+i*.35)*(1-z):0})});
+  const gl=phys==='glass',ga=eio(rp(sl,.6,1.5));T(lid,{r:gl?lerp(0,-50,eio(rp(sl,.1,.6))):0,o:gl?1-z:0});T(bk,{x:lerp(-520,0,ga),y:lerp(-60,0,ga),r:lerp(-12,0,ga),o:gl?rp(sl,.5,.7)*(1-z):0});
+  const lp=(sl-1.7)%1.4/1.4;T(lite,{x:lerp(0,350,lp),o:gl&&sl>1.7?Math.sin(lp*Math.PI)*(1-z):0});
   T(bz,{s:lerp(.6,1,z),o:z});
   const scr=P.screens&&P.screens[s.id];
   if(scr){ri.style.display='block';ph.style.display='none';const f=Math.min(scr.n-1,Math.max(0,Math.floor((sl-scr.off)*scr.fps)));ri.src=`${scr.dir}/f_${String(f+1).padStart(5,'0')}.jpg`}
@@ -157,26 +165,74 @@ V.scan2={
   return lt=>{h(lt);T(pg,{y:lerp(30,0,eo(rp(lt,0,.5))),o:rp(lt,0,.4)});const n=Math.floor(rp(lt,.9,2.1)*word.length);sb.textContent='🔍 '.replace('🔍 ','')+word.slice(0,n)+(Math.floor(lt*2)%2&&n<word.length?'|':'');hl.style.width=lerp(0,560,eo(rp(lt,2.3,2.9)))+'px'}}
 };
 V.multi={
- problem:(sc,sp)=>{const h=head(sc,'p','50 сторінок, 50 файлів');const m=mk(sc,mfp(400),'left:160px;top:380px');const box=mk(sc,'<div style="font-size:30px;font-weight:800;margin-bottom:16px">Вкладення</div><div class="ls" style="height:380px;overflow:hidden;position:relative"><div class="in2" style="position:absolute;left:0;right:0;top:0"></div></div>','left:1180px;top:300px;width:620px;height:500px;padding:30px');box.classList.add('card');
-  const ls=box.querySelector('.in2');for(let i=1;i<=50;i++){const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:16px;font-size:28px;padding:8px 0;border-bottom:1px solid #e3e7f3';r.innerHTML=`<span style="width:30px;height:38px;background:${RED};border-radius:4px;flex:none"></span>скан_${String(i).padStart(3,'0')}.pdf`;ls.appendChild(r)}
-  const fl=[...Array(14)].map(()=>mk(sc,fileIc(60,'PDF'),'left:560px;top:520px'));const cnt=mk(sc,'','left:640px;top:600px;font-size:120px;font-weight:800;color:#fff');const lab=mk(sc,'файлів','left:650px;top:730px;font-size:36px;color:#aab4dc');
-  return lt=>{h(lt);const D=sp.dur;const k=rp(lt,.6,D-1.2);const n=Math.round(k*50);cnt.textContent=n;lab.textContent=pl(n,'файл','файли','файлів');T(cnt,{o:rp(lt,.4,.8)});T(lab,{o:rp(lt,.4,.8)});ls.style.transform=`translateY(${-Math.max(0,n-9)*55}px)`;
-   [...ls.children].forEach((r,i)=>r.style.opacity=i<n?1:0);fl.forEach((e,i)=>{const p=((lt*1.1+i/14)%1);T(e,{x:lerp(0,560,p),y:Math.sin(p*Math.PI)*-160,r:p*90,o:k>0&&k<1?Math.sin(p*Math.PI):0})})}},
- problem2:(sc,sp)=>{const h=head(sc,'p','Більше, ніж уміщує автоподавач');const tray=mk(sc,'<svg width="420" height="80" viewBox="0 0 420 80"><path d="M10 10 H410 L380 70 H40 Z" fill="#aab4d4"/></svg>','left:300px;top:820px');
-  const lim=mk(sc,'<div style="color:'+RED+';font-size:30px;font-weight:600;margin-bottom:8px;margin-left:430px;white-space:nowrap">межа автоподавача</div><div style="border-top:5px dashed '+RED+';width:520px"></div>','left:250px;top:592px');
-  const sl=[...Array(36)].map((_,i)=>{const e=mk(sc,'',`left:360px;top:${805-i*8}px;width:300px;height:7px`);e.classList.add('slab');return e});
-  const fs=[1,2,3].map(i=>mk(sc,fileIc(170,'PDF')+`<div style="font-size:28px;text-align:center;margin-top:10px">частина_${i}.pdf</div>`,`left:${960+(i-1)*290}px;top:420px;width:200px`));const q=mk(sc,'<span style="font-size:110px;font-weight:800;color:'+RED+'">?</span>','left:1340px;top:760px');
-  return lt=>{h(lt);const D=sp.dur;sl.forEach((e,i)=>T(e,{o:rp(lt,.2+i*.04,.25+i*.04),x:i>22?Math.sin(lt*6+i)*6:0}));T(tray,{o:1});T(lim,{o:rp(lt,1,1.4)});fs.forEach((f,i)=>T(f,{y:lerp(40,0,bo(rp(lt,D*.45+i*.3,D*.45+.5+i*.3))),o:rp(lt,D*.45+i*.3,D*.45+.2+i*.3),r:Math.sin(lt*2+i)*4}));T(q,{s:bo(rp(lt,D*.75,D*.75+.4)),o:rp(lt,D*.75,D*.75+.2)})}},
- solution:(sc,sp)=>{const h=head(sc,'s','Частинами, але в один файл');const st3=[0,1,2].map(i=>{const g=mk(sc,'',`left:${200+i*260}px;top:520px;width:200px;height:300px`);for(let k=0;k<14;k++){const e=mk(g,'',`left:0;top:${260-k*12}px;width:200px;height:10px`);e.classList.add('slab')}const l=mk(g,'Частина '+(i+1),'left:-20px;top:300px;width:240px;font-size:30px;font-weight:600;text-align:center');return g});
-  const pdf=mk(sc,fileIc(280,'PDF',AC),'left:1300px;top:360px');const cnt=mk(sc,'','left:1240px;top:740px;width:400px;font-size:50px;font-weight:800;text-align:center');const bj=mk(sc,'Збирання завдання','left:1250px;top:290px;width:380px;text-align:center;font-size:34px;font-weight:800;padding:12px;border-radius:14px;color:#0b1433;background:'+AC);
-  return lt=>{h(lt);const D=sp.dur;let c=0;st3.forEach((g,i)=>{const t0=1+i*(D-2.5)/3;const a=eio(rp(lt,t0,t0+.9));if(a>=1)c+=i<2?17:16;else c+=Math.round(a*(i<2?17:16));T(g,{x:lerp(0,1100-i*260,a),y:lerp(0,-150,a),s:lerp(1,.3,a),o:(rp(lt,.2+i*.2,.5+i*.2))*(1-rp(a,.85,1))})});
-   cnt.textContent=c+' '+pl(c,'сторінка','сторінки','сторінок');T(pdf,{s:1+.05*Math.sin(c),o:rp(lt,.3,.6)});T(cnt,{o:rp(lt,.5,.8)});T(bj,{s:bo(rp(lt,.4,.9)),o:rp(lt,.4,.6)})}},
- result:(sc,sp)=>{const h=head(sc,'r','Один акуратний файл');const fan=[...Array(7)].map((_,i)=>mk(sc,page(200,260,'f'),'left:340px;top:420px;transform-origin:50% 120%'));
-  const card=mk(sc,`<div style="display:flex;align-items:center;gap:26px">${fileIc(110,'PDF',AC)}<div><div style="font-size:44px;font-weight:800">Пакет_документів.pdf</div><div style="font-size:32px;color:#5a6694;margin-top:8px">50 сторінок · 1 файл</div></div></div>`,'left:840px;top:450px;width:940px;padding:40px');card.classList.add('card');const ok=mk(sc,check(90),'left:1720px;top:410px');
+ problem:(sc,sp)=>{const h=head(sc,'p','Аркуші і зшиті документи в одному пакеті');
+  const sl=[...Array(22)].map((_,i)=>{const e=mk(sc,'',`left:240px;top:${780-i*12}px;width:300px;height:10px`);e.classList.add('slab');return e});
+  const l1=mk(sc,'окремі аркуші','left:190px;top:830px;width:400px');l1.classList.add('lbl');
+  const bks=[0,1,2].map(i=>mk(sc,BOOK(190),`left:${780+i*330}px;top:${430+(i%2)*40}px`));
+  const nm=['договір','копія паспорта','брошура'].map((t,i)=>{const e=mk(sc,t,`left:${740+i*330}px;top:${770+(i%2)*40}px;width:300px`);e.classList.add('lbl');return e});
+  return lt=>{h(lt);sl.forEach((e,i)=>T(e,{x:lerp(-300,0,eo(rp(lt,.3+i*.05,.7+i*.05))),o:rp(lt,.3+i*.05,.4+i*.05)}));T(l1,{o:rp(lt,1.2,1.6)});
+   bks.forEach((e,i)=>{const t0=sp.dur*.4+i*.45;T(e,{y:lerp(40,0,bo(rp(lt,t0,t0+.6))),r:lerp(10,(i-1)*4,eo(rp(lt,t0,t0+.6))),o:rp(lt,t0,t0+.2)});T(nm[i],{o:rp(lt,t0+.3,t0+.6)})})}},
+ problem2:(sc,sp)=>{const h=head(sc,'p','Зшите не пропустиш через автоподавач');const m=mk(sc,mfp(420),'left:150px;top:420px');
+  const bk=mk(sc,BOOK(140),'left:330px;top:250px');const no=mk(sc,cross(90),'left:520px;top:290px');
+  const fs=['аркуші.pdf','договір.pdf','паспорт.pdf'].map((t,i)=>mk(sc,fileIc(150,'PDF')+`<div style="font-size:28px;text-align:center;margin-top:10px">${t}</div>`,`left:${900+i*300}px;top:430px;width:200px`));
+  const q=mk(sc,'<span style="font-size:110px;font-weight:800;color:'+RED+'">?</span>','left:1310px;top:770px');
+  return lt=>{h(lt);const D=sp.dur;T(m,{o:rp(lt,0,.4)});const a=eio(rp(lt,.5,1.4));T(bk,{x:lerp(-360,0,a),y:lerp(-40,0,a)+(lt>1.4&&lt<2.2?Math.sin((lt-1.4)*24)*6:0),r:lerp(-10,0,a),o:rp(lt,.5,.7)});
+   T(no,{s:bo(rp(lt,1.5,1.9)),o:rp(lt,1.5,1.6)});fs.forEach((f,i)=>T(f,{y:lerp(40,0,bo(rp(lt,D*.45+i*.35,D*.45+.5+i*.35))),o:rp(lt,D*.45+i*.35,D*.45+.2+i*.35),r:Math.sin(lt*2+i)*4}));T(q,{s:bo(rp(lt,D*.45+1.3,D*.45+1.7)),o:rp(lt,D*.45+1.3,D*.45+1.4)})}},
+ solution:(sc,sp)=>{const h=head(sc,'s','Автоподавач і скло, а файл один');
+  const g1=mk(sc,'','left:200px;top:420px;width:300px;height:260px');for(let k=0;k<16;k++){const e=mk(g1,'',`left:0;top:${230-k*12}px;width:300px;height:10px`);e.classList.add('slab')}
+  const l1=mk(sc,'автоподавач','left:150px;top:700px;width:400px');l1.classList.add('lbl');
+  const g2=mk(sc,BOOK(170),'left:620px;top:420px');const l2=mk(sc,'скло','left:560px;top:700px;width:320px');l2.classList.add('lbl');
+  const pl1=mk(sc,'<span style="font-size:90px;font-weight:800">+</span>','left:530px;top:480px');
+  const ar=mk(sc,'<svg width="160" height="60" viewBox="0 0 160 60"><path d="M5 30 H140 M115 8 L145 30 L115 52" stroke="#eef1ff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>','left:930px;top:500px');
+  const pdf=mk(sc,fileIc(260,'PDF',AC),'left:1180px;top:330px');const bj=mk(sc,'Збирання завдання','left:1110px;top:270px;width:400px;text-align:center;font-size:34px;font-weight:800;padding:10px 0;border-radius:14px;background:'+AC+';color:#0b1433');
+  const ml=mk(sc,'<svg width="150" height="110" viewBox="0 0 150 110"><rect x="5" y="5" width="140" height="100" rx="12" fill="#fff"/><path d="M8 10 L75 62 L142 10" fill="none" stroke="'+AC+'" stroke-width="8" stroke-linejoin="round"/></svg>','left:1610px;top:520px');
+  return lt=>{h(lt);const D=sp.dur;T(g1,{o:rp(lt,.3,.6)});T(l1,{o:rp(lt,.5,.8)});T(pl1,{o:rp(lt,.8,1)});T(g2,{o:rp(lt,.9,1.2),y:lerp(30,0,eo(rp(lt,.9,1.4)))});T(l2,{o:rp(lt,1.1,1.4)});
+   T(ar,{o:rp(lt,1.6,1.9),x:lerp(-30,0,eo(rp(lt,1.6,2.1)))});T(pdf,{s:bo(rp(lt,2.1,2.7)),o:rp(lt,2.1,2.3)});T(bj,{s:bo(rp(lt,2.4,2.9)),o:rp(lt,2.4,2.6)});
+   const e=eio(rp(lt,D*.65,D*.65+1));T(ml,{x:lerp(-260,0,e),y:Math.sin(e*Math.PI)*-60,o:rp(lt,D*.65,D*.65+.2)})}},
+ result:(sc,sp)=>{const h=head(sc,'r','Один акуратний файл');const fan=[...Array(7)].map((_,i)=>mk(sc,i==3?BOOK(180):page(200,260,'f'),'left:340px;top:420px;transform-origin:50% 120%'));
+  const card=mk(sc,`<div style="display:flex;align-items:center;gap:26px">${fileIc(110,'PDF',AC)}<div><div style="font-size:44px;font-weight:800">Пакет_документів.pdf</div><div style="font-size:32px;color:#5a6694;margin-top:8px">аркуші + зшиті документи · 1 файл</div></div></div>`,'left:840px;top:450px;width:940px;padding:40px');card.classList.add('card');const ok=mk(sc,check(90),'left:1720px;top:410px');
   return lt=>{h(lt);fan.forEach((e,i)=>T(e,{r:lerp(0,(i-3)*9,eo(rp(lt,.3,1.2))),o:rp(lt,.1,.4)}));T(card,{x:lerp(60,0,eo(rp(lt,.8,1.4))),o:rp(lt,.8,1.2)});T(ok,{s:bo(rp(lt,1.6,2)),o:rp(lt,1.6,1.7)})}},
  tip:(sc,sp)=>{const h=head(sc,'t','Зрозуміла назва файлу');const fld=mk(sc,'<div style="font-size:30px;color:#5a6694;margin-bottom:14px">Назва файлу</div><div class="v" style="font-size:52px;font-weight:800;border:4px solid '+AC+';border-radius:16px;padding:18px 26px;min-height:100px"></div>','left:420px;top:380px;width:1080px;padding:40px');fld.classList.add('card');
   const v=fld.querySelector('.v');const kb=mk(sc,[...'ЙЦУКЕНГШЩЗХ'].map(c=>`<span style="display:inline-grid;place-items:center;width:78px;height:78px;margin:6px;border-radius:12px;background:#24305e;font-size:32px;font-weight:600">${c}</span>`).join(''),'left:420px;top:740px;width:1100px');const word='Договори_грудень';
   return lt=>{h(lt);T(fld,{y:lerp(30,0,eo(rp(lt,0,.5))),o:rp(lt,0,.4)});T(kb,{o:rp(lt,.3,.7)});const n=Math.floor(rp(lt,.8,sp.dur*.7)*word.length);v.textContent=word.slice(0,n)+(Math.floor(lt*2.5)%2?'|':'')}}
+};
+const TILE=(w,t,c,ic='▶')=>`<div style="width:${w}px;height:${w}px;border-radius:${w*.16}px;background:${c};display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35)"><div style="text-align:center;color:#0b1433"><div style="font-size:${w*.32}px;font-weight:800;line-height:1">${ic}</div><div style="font-size:${w*.11}px;font-weight:800;margin-top:${w*.06}px;padding:0 8px;line-height:1.15">${t}</div></div></div>`;
+const SETS=['Адреса отримувача','Формат: PDF','Двостороннє сканування','Роздільна здатність','Назва файлу'];
+const setList=(sc,css)=>{const c=mk(sc,'',css);c.classList.add('card');const rows=SETS.map((t,i)=>mk(c,`<span style="display:inline-block;width:34px;height:34px;border-radius:9px;border:4px solid #c3cbe3;vertical-align:middle;margin-right:18px"></span>${t}`,`left:36px;top:${30+i*74}px;font-size:34px;font-weight:600;white-space:nowrap`));return {c,rows,tick:(r,on)=>{const b=r.firstChild;b.style.background=on?GRN:'transparent';b.style.borderColor=on?GRN:'#c3cbe3'}}};
+const HOME=['Копіювання','Ел. пошта','Сканування','Друк'];
+V.onetouch={
+ problem:(sc,sp)=>{const h=head(sc,'p','Щоразу ті самі налаштування');const L=setList(sc,'left:200px;top:330px;width:700px;height:420px');
+  const day=mk(sc,'','left:1060px;top:400px;font-size:120px;font-weight:800;color:#fff');const dl=mk(sc,'і знову з початку','left:1070px;top:560px;font-size:40px;color:#aab4dc');
+  const D=['Понеділок','Вівторок','Середа','Четвер','Пʼятниця'];
+  return lt=>{h(lt);T(L.c,{o:rp(lt,.2,.5),y:lerp(30,0,eo(rp(lt,.2,.7)))});const cy=Math.max(0,(sp.dur-1)/3.2);const k=lt<.8?0:Math.min(4,Math.floor((lt-.8)/ (sp.dur>4?(sp.dur-.8)/5:1)));const per=(sp.dur-.8)/5;const in_=((lt-.8)%per)/per;
+   L.rows.forEach((r,i)=>L.tick(r,lt>.8&&in_>(i+1)/(SETS.length+1.5)));day.textContent=D[k];T(day,{o:rp(lt,.6,.9)});T(dl,{o:rp(lt,1.5,1.9)})}},
+ problem2:(sc,sp)=>{const h=head(sc,'p','Хвилини складаються в години');
+  const clk=mk(sc,'<svg width="360" height="360" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#fff"/><circle cx="60" cy="60" r="54" fill="none" stroke="'+RED+'" stroke-width="6"/></svg>','left:220px;top:360px');
+  const hh=mk(sc,'','left:395px;top:420px;width:10px;height:120px;background:#0b1433;border-radius:5px;transform-origin:50% 100%');const mm=mk(sc,'','left:397px;top:440px;width:6px;height:100px;background:'+RED+';border-radius:3px;transform-origin:50% 100%');
+  const bub=[...Array(8)].map((_,i)=>mk(sc,'+1 хв',`left:${640+(i%4)*120}px;top:${560-Math.floor(i/4)*90}px;font-size:36px;font-weight:800;color:${YEL}`));
+  const q=[...Array(5)].map((_,i)=>mk(sc,'<svg width="110" height="200" viewBox="0 0 110 200"><circle cx="55" cy="40" r="32" fill="#aab4dc"/><path d="M10 200 V120 Q10 80 55 80 Q100 80 100 120 V200 Z" fill="#aab4dc"/></svg>',`left:${1180+i*130}px;top:${520+i*6}px`));
+  const ql=mk(sc,'черга біля пристрою','left:1180px;top:760px;width:640px');ql.classList.add('lbl');
+  return lt=>{h(lt);T(clk,{o:rp(lt,.2,.5)});T(hh,{r:lt*30,o:rp(lt,.2,.5)});T(mm,{r:lt*360,o:rp(lt,.2,.5)});
+   bub.forEach((b,i)=>{const t0=.6+i*.35;const a=rp(lt,t0,t0+1.6);T(b,{y:lerp(0,-140,eo(a)),o:a>0&&a<1?Math.sin(a*Math.PI):0})});
+   q.forEach((e,i)=>T(e,{o:rp(lt,sp.dur*.45+i*.25,sp.dur*.45+.3+i*.25),x:lerp(40,0,eo(rp(lt,sp.dur*.45+i*.25,sp.dur*.45+.6+i*.25)))}));T(ql,{o:rp(lt,sp.dur*.45+1.2,sp.dur*.45+1.6)})}},
+ solution:(sc,sp)=>{const h=head(sc,'s','Усі налаштування в одному шаблоні');const L=setList(sc,'left:160px;top:330px;width:700px;height:420px');L.rows.forEach(r=>L.tick(r,true));
+  const scr=mk(sc,'','left:1060px;top:300px;width:720px;height:560px;border-radius:28px;background:#e9edf5;box-shadow:0 30px 60px rgba(0,0,0,.35)');
+  const tl=HOME.map((t,i)=>mk(scr,TILE(150,t,'#c3cbe3','•'),`left:${40+(i%4)*165}px;top:40px`));const nt=mk(scr,TILE(220,'Пакет у бухгалтерію',AC,'1'),'left:250px;top:260px');
+  return lt=>{h(lt);T(L.c,{o:rp(lt,.1,.4)*(1-rp(lt,2.3,2.8))});T(scr,{o:rp(lt,.3,.6)});const D=sp.dur;L.rows.forEach((r,i)=>{const a=eio(rp(lt,1+i*.25,1.8+i*.25));T(r,{x:lerp(0,1000,a),y:lerp(0,200-i*74,a),s:lerp(1,.3,a),o:1-rp(a,.7,1)})});
+   T(nt,{s:bo(rp(lt,2.6,3.2)),o:rp(lt,2.6,2.8)})}},
+ result:(sc,sp)=>{const h=head(sc,'r','Один дотик замість десятка налаштувань');
+  const scr=mk(sc,'','left:160px;top:320px;width:720px;height:560px;border-radius:28px;background:#e9edf5;box-shadow:0 30px 60px rgba(0,0,0,.35)');
+  HOME.forEach((t,i)=>mk(scr,TILE(150,t,'#c3cbe3','•'),`left:${40+(i%4)*165}px;top:40px`));const nt=mk(scr,TILE(220,'Пакет у бухгалтерію',AC,'1'),'left:250px;top:260px');
+  const rip=mk(scr,'','left:360px;top:370px');rip.className='rip a';const ok=mk(scr,check(110),'left:420px;top:230px');
+  const cA=mk(sc,'<div style="font-size:120px;font-weight:800;line-height:1">10</div><div style="font-size:36px;color:#aab4dc;margin-top:8px">налаштувань</div>','left:1080px;top:380px');const x=mk(sc,cross(80),'left:1240px;top:360px');
+  const cB=mk(sc,'<div style="font-size:120px;font-weight:800;line-height:1;color:'+GRN+'">1</div><div style="font-size:36px;color:#aab4dc;margin-top:8px">дотик</div>','left:1500px;top:380px');
+  const w=['швидше','простіше','без помилок'].map((t,i)=>mk(sc,t,`left:${1080+i*240}px;top:650px;font-size:36px;font-weight:800;padding:10px 20px;border-radius:999px;background:${GRN};color:#0b1433`));
+  return lt=>{h(lt);T(scr,{o:rp(lt,0,.3)});const a=rp(lt,.8,1.4);T(rip,{s:lerp(.4,1.5,eo(a)),o:a>0&&a<1?(1-a)*.9:0});T(nt,{s:lt>.8&&lt<1.1?.94:1});T(ok,{s:bo(rp(lt,1.4,1.8)),o:rp(lt,1.4,1.5)});
+   T(cA,{o:rp(lt,1.6,1.9)});T(x,{s:bo(rp(lt,2.2,2.5)),o:rp(lt,2.2,2.3)});T(cB,{s:bo(rp(lt,2.6,3)),o:rp(lt,2.6,2.7)});w.forEach((e,i)=>T(e,{y:lerp(20,0,eo(rp(lt,3.2+i*.3,3.6+i*.3))),o:rp(lt,3.2+i*.3,3.4+i*.3)}))}},
+ tip:(sc,sp)=>{const h=head(sc,'t','Окремий 1-Touch для кожного завдання');
+  const scr=mk(sc,'','left:560px;top:300px;width:800px;height:600px;border-radius:28px;background:#e9edf5;box-shadow:0 30px 60px rgba(0,0,0,.35)');
+  const T4=[['Пакет у бухгалтерію',AC,'1'],['Копія посвідчення',GRN,'2'],['Двостороння копія',YEL,'3'],['Скан в архів','#9ab8ff','4']].map(([t,c,n],i)=>mk(scr,TILE(220,t,c,n),`left:${70+(i%3)*240}px;top:${50+Math.floor(i/3)*270}px`));
+  return lt=>{h(lt);T(scr,{o:rp(lt,0,.3)});T4.forEach((e,i)=>T(e,{s:bo(rp(lt,.5+i*.5,1+i*.5)),o:rp(lt,.5+i*.5,.6+i*.5)}))}}
 };
 let spans=[],cap,prog,topic;
 window.init=plan=>{P=plan;AC=P.color;st.innerHTML='';const S=P.segs;
