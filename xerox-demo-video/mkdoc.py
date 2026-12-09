@@ -8,7 +8,7 @@ for vid,sp in S.items():
     out+=[f'## {sp["title"]}: {sp["subtitle"]}',f'Тривалість: {pl["total"]:.0f} с.','', '| Час | Сцена | Що на екрані | Озвучка |','|---|---|---|---|']
     for s in pl['segs']:
         scr=s.get('step') or s.get('text') or sp['title']
-        say=s['say'].replace('Зірокс','Xerox').replace('пі ді еф','PDF')
+        say=s['say'].replace('+','').replace('Зірокс','Xerox').replace('пі ді еф','PDF').replace('ван тач','1-Touch')
         m,sec=divmod(int(s['start']),60)
         out.append(f'| {m}:{sec:02d} | {names[s["scene"]]} | {scr} | {say} |')
     m,sec=divmod(int(pl['outroStart']),60)

@@ -9,7 +9,7 @@ const FPS=30;
 const all=JSON.parse(fs.readFileSync(path.join(D,'script.json'),'utf8'));
 const order=Object.keys(all);const spec=all[vid];
 const dur=f=>parseFloat(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString());
-const capOf=s=>s.say.replace(/Зірокс/g,'Xerox').replace(/,? ?пі ді еф,?/g,' PDF').replace(/\s+([,.])/g,'$1').replace(/формат файлу PDF і/,'формат файлу PDF і');
+const capOf=s=>s.say.replace(/\+/g,'').replace(/Зірокс/g,'Xerox').replace(/ван тач/g,'1-Touch').replace(/,? ?пі ді еф,?/g,' PDF').replace(/\s+([,.])/g,'$1').replace(/формат файлу PDF і/,'формат файлу PDF і');
 // tap positions on the 1024x600 panel screen, refined after the real recording
 const TAPS={d2:{x:190,y:200},d3:{x:520,y:330},d4:{x:900,y:540}};
 let t=0;const segs=spec.segs.map(s=>{const audio=path.join(D,vid,'audio_'+voice,s.id+'.wav');const a=dur(audio);
