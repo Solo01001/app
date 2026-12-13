@@ -8,6 +8,7 @@ import numpy as np
 
 from .analyze import Analysis
 
+UNITS = {"cm": {"uk": "см"}, "s": {"uk": "с"}, "x": {"uk": "×", "en": "×"}}
 ICON = {"ok": "✅", "warn": "⚠️", "fail": "❌", "info": "ℹ️", "na": "—"}
 
 TXT = {
@@ -20,6 +21,7 @@ TXT = {
         "rom": "range", "mcv": "mean concentric velocity", "peak": "peak", "check": "Check",
         "status": "Status", "byrep": "Rep by rep", "how": "How this was measured",
         "warnings": "Warnings", "of": "of", "assumed": "assumed", "seg": "from segments",
+        "u_ms": "m/s", "u_s": "s", "u_cm": "cm", "lm": "landmarks",
         "how_text": [
             "Pose: MediaPipe Pose Landmarker Heavy, 33 body landmarks + body mask per frame.",
             "NumPy: gap filling and Savitzky-Golay smoothing, joint angles, bar position and speed.",
@@ -38,7 +40,7 @@ TXT = {
         "pause": "пауза", "con": "позитив", "rom": "амплітуда", "mcv": "середня швидкість позитиву",
         "peak": "пік", "check": "Перевірка", "status": "Статус", "byrep": "Повторення за повторенням",
         "how": "Як це виміряно", "warnings": "Попередження", "of": "з", "assumed": "припущено",
-        "seg": "за сегментами",
+        "seg": "за сегментами", "u_ms": "м/с", "u_s": "с", "u_cm": "см", "lm": "точки",
         "how_text": [
             "Поза: MediaPipe Pose Landmarker Heavy, 33 точки тіла + маска силуету на кожен кадр.",
             "NumPy: заповнення пропусків і згладжування Савіцкого-Голея, кути суглобів, положення і швидкість штанги.",
@@ -76,15 +78,15 @@ def markdown(a: Analysis, video_name: str = "") -> str:
     out += [f"## {t['summary']}", "",
             f"- **{t['reps']}:** {st['reps']}",
             f"- **{t['grade']}:** {st['grade']} ({st['score']:.0f}/100)" if st["score"] is not None else f"- **{t['grade']}:** –",
-            f"- **{t['best']}:** {st['best_mcv']:.2f} m/s" if st["best_mcv"] else f"- **{t['best']}:** –"]
+            f"- **{t['best']}:** {st['best_mcv']:.2f} {t['u_ms']}" if st["best_mcv"] else f"- **{t['best']}:** –"]
     if st["velocity_loss_pct"] is not None:
         out.append(f"- **{t['vloss']}:** {st['velocity_loss_pct']:.0f}%")
     out.append(f"- **{t['tracking']}:** {trk['frames_with_pose']}/{trk['frames']} {t['frames']} "
-               f"({trk['coverage_pct']:.0f}%), 33 landmarks")
+               f"({trk['coverage_pct']:.0f}%), 33 {t['lm']}")
     out.append(f"- **{t['view']}:** {trk['view']} / {trk['camera_side']}")
     used = [k for k, v in cal["segments"].items() if v["used"]]
-    hcm = f"{cal['height_cm']:.0f} cm" + (f" ({t['assumed']})" if cal["height_assumed"] else "")
-    out.append(f"- **{t['scale']}:** 1 px = {cal['cm_per_px']:.3f} cm, {t['seg']}: {', '.join(used) or '–'}; {hcm}")
+    hcm = f"{cal['height_cm']:.0f} {t['u_cm']}" + (f" ({t['assumed']})" if cal["height_assumed"] else "")
+    out.append(f"- **{t['scale']}:** 1 px = {cal['cm_per_px']:.3f} {t['u_cm']}, {t['seg']}: {', '.join(used) or '–'}; {hcm}")
     if r["warnings"]:
         out += ["", f"**{t['warnings']}:**"] + [f"- {w}" for w in r["warnings"]]
 
@@ -95,7 +97,7 @@ def markdown(a: Analysis, video_name: str = "") -> str:
     for k, p in enumerate(pr, 1):
         vals = ", ".join(f"{v:g}" for v in p["values"])
         out.append(f"{k}. **{p['name']}** — {p['fail'] + p['warn']}/{p['reps']} "
-                   f"({p['fail']}❌ {p['warn']}⚠️). {t['measured']}: {vals} {p['unit']}; {t['target']}: {p['target']}.  ")
+                   f"({p['fail']}❌ {p['warn']}⚠️). {t['measured']}: {vals} {UNITS.get(p['unit'], {}).get(a.lang, p['unit'])}; {t['target']}: {p['target']}.  ")
         if p["cue"]:
             out.append(f"   {t['cue']}: {p['cue']}")
     info = [p for p in r["priorities"] if p["severity"] == 0 and p["info"]]
@@ -106,9 +108,9 @@ def markdown(a: Analysis, video_name: str = "") -> str:
     for rep in r["reps"]:
         out += [f"### {t['rep']} {rep['rep']} — {rep['grade']} ({rep['score']:.0f}/100)" if rep["score"] is not None
                 else f"### {t['rep']} {rep['rep']}", "",
-                f"{t['tempo']}: {t['ecc']} {rep['t_ecc']:.2f} s · {t['pause']} {rep['t_pause']:.2f} s · "
-                f"{t['con']} {rep['t_con']:.2f} s · {t['rom']} {rep['rom_cm']:.0f} cm · "
-                f"{t['mcv']} {rep['mcv']:.2f} m/s ({rep['pct_best'] or 0:.0f}%) · {t['peak']} {rep['peak_v']:.2f} m/s", "",
+                f"{t['tempo']}: {t['ecc']} {rep['t_ecc']:.2f} {t['u_s']} · {t['pause']} {rep['t_pause']:.2f} {t['u_s']} · "
+                f"{t['con']} {rep['t_con']:.2f} {t['u_s']} · {t['rom']} {rep['rom_cm']:.0f} {t['u_cm']} · "
+                f"{t['mcv']} {rep['mcv']:.2f} {t['u_ms']} ({rep['pct_best'] or 0:.0f}%) · {t['peak']} {rep['peak_v']:.2f} {t['u_ms']}", "",
                 f"| {t['check']} | {t['status']} | {t['measured']} | {t['target']} | {t['cue']} |",
                 "|---|---|---|---|---|"]
         for c in rep["checks"]:
