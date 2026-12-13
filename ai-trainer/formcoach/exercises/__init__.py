@@ -1,13 +1,14 @@
 from .base import Exercise
 from .bench import BENCH
 from .deadlift import DEADLIFT
-from .ohp import OHP
+from .press import PRESS
 from .pulldown import PULLDOWN
 from .squat import SQUAT
 
-EXERCISES: dict[str, Exercise] = {e.key: e for e in (BENCH, SQUAT, DEADLIFT, OHP, PULLDOWN)}
-ALIASES = {"press": "ohp", "overhead": "ohp", "shoulder_press": "ohp", "bench_press": "bench",
-           "lat_pulldown": "pulldown", "dl": "deadlift"}
+EXERCISES: dict[str, Exercise] = {e.key: e for e in (PRESS, BENCH, SQUAT, DEADLIFT, PULLDOWN)}
+ALIASES = {"ohp": "press", "push_press": "press", "pushpress": "press", "overhead": "press",
+           "overhead_press": "press", "strict_press": "press", "shoulder_press": "press",
+           "bench_press": "bench", "lat_pulldown": "pulldown", "dl": "deadlift"}
 
 
 def get_exercise(key: str) -> Exercise:

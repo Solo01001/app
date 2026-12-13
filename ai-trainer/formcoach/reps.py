@@ -33,8 +33,13 @@ class Rep:
     far: int
     far_out: int
     end: int
-    rest_before: int   # first frame of the rest window before this rep
-    rest_after: int    # last frame of the rest window after this rep
+    rest_before: int   # turning point (rest) before this rep
+    rest_after: int    # turning point (rest) after this rep
+    pre: int = -1      # start of an optional preparatory phase (push-press dip, still on the floor)
+
+    def __post_init__(self):
+        if self.pre < 0:
+            self.pre = self.start
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -144,8 +149,10 @@ def segment_reps(sig: np.ndarray, fps: float, rest: str = "high", min_rom: float
 
 
 def phase_at(reps: list[Rep], i: int) -> tuple[int | None, str]:
-    """Which rep (1-based) and phase ("away", "hold", "back", "rest") frame i is in."""
+    """Which rep (1-based) and phase ("pre", "away", "hold", "back", "rest") frame i is in."""
     for r in reps:
+        if r.pre <= i < r.start:
+            return r.index, "pre"
         if r.start <= i < r.far_in:
             return r.index, "away"
         if r.far_in <= i <= r.far_out:

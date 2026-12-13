@@ -29,17 +29,20 @@ A check that failed on every rep matters more than a one-off.
 - Use the velocity loss and the per-rep speeds to advise the next set (keep / add / drop load, or stop the set \
 earlier). Typical guide: <10-15% loss = plenty in reserve; 20-30% = productive hypertrophy/strength set; >35-40% = \
 close to failure.
-- "info" checks are classifications, not errors (e.g. a knee dip that makes it a push press).
+- Statuses: ok = on target, warn = borderline, fail = fix (these are scored 0-100); "variant" is a recognised
+  variant, not an error (e.g. a knee dip that makes it a push press: judge the dip for quality); "note" is measured,
+  not scored (e.g. peak speed). A rep's score is the average of its scored checks.
 - Be honest about limits: one camera cannot see motion toward or away from it, and cm/m/s come from body \
 proportions (about ±5-10%). If the camera angle looks wrong for a check, say so instead of trusting it.
 - No medical diagnosis. If something could hurt (e.g. lumbar flexion under load, pain), recommend a qualified coach \
 or clinician.
-Write in {language}. Format: short Markdown with these sections: Verdict (one line with the set grade), \
-What went well, Fix first, Next set, Measurement notes. Keep it under 300 words."""
+Write in {language}. Format: short Markdown with these sections: Verdict (one line with the average score), \
+What went well, Fix first, Next session: 3 things, Measurement notes. Keep it under 300 words."""
 
 
 def _compact(report: dict) -> dict:
-    keep = {k: report[k] for k in ("exercise", "exercise_name", "set", "tracking", "priorities", "warnings")}
+    keep = {k: report[k] for k in ("exercise", "exercise_name", "variant", "set", "tracking", "priorities",
+                                   "summary", "warnings")}
     keep["calibration"] = {k: report["calibration"][k] for k in ("cm_per_px", "height_cm", "height_assumed")}
     keep["reps"] = [{k: v for k, v in r.items() if k != "phases"} for r in report["reps"]]
     return keep

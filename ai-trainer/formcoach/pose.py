@@ -26,7 +26,7 @@ MODEL_URLS = {
     "lite": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
             "pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
 }
-MASK_MAX_SIDE = 320  # masks are stored downscaled to keep memory small
+MASK_MAX_SIDE = 640  # masks are stored downscaled (the low-back curve needs ~1 px ≈ 3-6 mm)
 
 
 def cache_dir() -> Path:
