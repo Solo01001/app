@@ -18,6 +18,8 @@ evaluates every rep of your workout».
 |---|---|
 | ![panel](docs/demo/panel_uk.jpg) | ![card](docs/demo/card_uk.jpg) |
 
+**Аналіз схожих рішень і детальна референсна архітектура продукту:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
 Демо-файли в `docs/demo/`: відео (`push_press_demo_uk.mp4`, `_en.mp4`), звіт (`report_uk.html`, `report_en.html`,
 `.md`). Їх генерує `formcoach demo`. Це синтетичний атлет, у кадрі немає жодної реальної людини.
 
