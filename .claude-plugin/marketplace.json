@@ -1,0 +1,12 @@
+{
+  "name": "solo-plugins",
+  "description": "Плагіни для розробки власних застосунків",
+  "owner": { "name": "Solo01001" },
+  "plugins": [
+    {
+      "name": "product",
+      "source": "./plugins/product",
+      "description": "ТЗ, аналітика, дизайн, розробка і тестування застосунків"
+    }
+  ]
+}
